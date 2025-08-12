@@ -21,7 +21,7 @@ module.exports.renderNewForm = (req,res) =>{
     populate("owner");
     if(!listing){
         req.flash("error" ,"Listing you requested is does not exit");
-       return res.redirect("/listings");
+       return res.redirect("/listings"); 
     }
     res.render("Listings/show.ejs" , { listing });
 }
@@ -69,7 +69,7 @@ module.exports.filter = async (req, res, next) => {
   let allListings = await Listing.find({ category: { $all: [id] } });
   if (allListings.length != 0) {
     res.locals.success = `Listings Filtered by ${id}!`;
-    res.render("listings/index.ejs", { allListings });
+    res.render("Listings/index.ejs", { allListings });
   } else {
     req.flash("error", `There is no any Listing for ${id}!`);
     res.redirect("/listings");
@@ -104,7 +104,7 @@ module.exports.search = async (req, res) => {
                                                    
   if (allListings.length != 0) {
     res.locals.success = "Listings searched by Title!";
-    res.render("listings/index.ejs", { allListings });
+    res.render("Listings/index.ejs", { allListings });
     return;
   }
 //"We didn’t find any listings by title, so let’s try searching by category now."
@@ -114,7 +114,7 @@ module.exports.search = async (req, res) => {
     }).sort({ _id: -1 });    ////It sorts the results from newest to oldest (based on _id).
     if (allListings.length != 0) {
       res.locals.success = "Listings searched by Category!";
-      res.render("listings/index.ejs", { allListings });
+      res.render("Listings/index.ejs", { allListings });
       return;
     }
   }
@@ -126,7 +126,7 @@ module.exports.search = async (req, res) => {
     }).sort({ _id: -1 });    //It sorts the results from newest to oldest (based on _id).
     if (allListings.length != 0) {
       res.locals.success = "Listings searched by Country!";
-      res.render("listings/index.ejs", { allListings });
+      res.render("Listings/index.ejs", { allListings });
       return;
     }
   }
@@ -137,7 +137,7 @@ module.exports.search = async (req, res) => {
     }).sort({ _id: -1 });
     if (allListings.length != 0) {
       res.locals.success = "Listings searched by Location!";
-      res.render("listings/index.ejs", { allListings });
+      res.render("Listings/index.ejs", { allListings });
       return;
     }
   }
@@ -151,7 +151,7 @@ module.exports.search = async (req, res) => {
     });
     if (allListings.length != 0) {
       res.locals.success = `Listings searched by price less than Rs ${element}!`;
-      res.render("listings/index.ejs", { allListings });
+      res.render("Listings/index.ejs", { allListings });
       return;
     }
   }
